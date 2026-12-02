@@ -1,0 +1,28 @@
+export const SERVICE_AREAS = [
+  "Perth",
+  "Fremantle",
+  "Mandurah",
+  "Rockingham",
+  "Cockburn",
+  "Cannington",
+  "Melville",
+  "South Perth",
+  "Victoria Park",
+  "Como",
+  "Joondalup",
+  "Wanneroo",
+  "Balcatta",
+  "Osborne Park",
+  "Subiaco",
+  "Perth CBD",
+  "Malaga",
+  "Bull Creek",
+  "Riverton",
+  "Willetton",
+  "Booragoon",
+  "Murdoch",
+  "Success",
+  "Butler",
+] as const;
+
+export const SERVICE_AREA_TEXT = SERVICE_AREAS.join(", ");
