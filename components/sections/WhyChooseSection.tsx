@@ -1,89 +1,95 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
+import { BUSINESS } from "@/data/faqs";
 
-const points = [
-  "Professional & Friendly Team",
-  "Affordable Pricing",
-  "Comprehensive Services",
-  "100% Satisfaction Guarantee",
+const offerings = [
+  {
+    name: "Residential",
+    detail: "Regular upkeep, one-off visits and deep cleans.",
+  },
+  {
+    name: "Commercial",
+    detail: "Office, restaurant and food-area cleaning, one-off or ongoing.",
+  },
+  {
+    name: "Specialist",
+    detail: "End-of-lease, window and high-pressure cleaning.",
+  },
 ];
 
-const stats: { icon: string; value?: string; label: string }[] = [
-  { icon: "🏆", value: "100%", label: "Satisfaction Guarantee" },
-  { icon: "♟", label: "Flexible Booking" },
-  { icon: "✓", label: "Fully Insured" },
-  { icon: "▦", label: "Years of Experience" },
-  { icon: "★", label: "Free Quotes" },
+const trustPoints = [
+  "Fully insured",
+  "Flexible booking",
+  "Free, no-obligation quotes",
+  "Perth & surrounding areas",
 ];
 
 export default function WhyChooseSection() {
   return (
-    <section className="why-section section-wrap" aria-label="Why choose ShineX">
-      <div className="why-copy">
-        <SectionHeading eyebrow="WHY CHOOSE SHINEX?" title={<>Experience. Quality. Trust.</>} />
-        <p>
-          With years of experience in the cleaning industry, ShineX Property Services delivers
-          reliable, high-quality cleaning for homes and businesses across Perth.
-        </p>
+    <section className="why-section" aria-label="Why choose ShineX">
+      <div className="why-inner">
+        <div className="why-main">
+          <div className="why-copy">
+            <SectionHeading
+              eyebrow="WHY SHINEX"
+              title={<>Good people.<br />A proper clean.</>}
+            />
+            <p>
+              Led by {BUSINESS.contactName}, ShineX looks after homes, workplaces and specialist
+              cleaning jobs across Perth and surrounding areas. We agree on the work and price
+              before you book.
+            </p>
+            <p className="why-hours">
+              <strong>Business hours</strong> {BUSINESS.hours}
+            </p>
 
-        <ul className="check-list">
-          {points.map((x) => (
-            <li key={x}>
+            <ul className="why-offerings" aria-label="Cleaning services">
+              {offerings.map((offering) => (
+                <li key={offering.name}>
+                  <strong>{offering.name}</strong>
+                  <span>{offering.detail}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Button href="/contact" variant="primary" className="why-cta">
+              Get a free quote <span aria-hidden="true">→</span>
+            </Button>
+          </div>
+
+          <div className="why-visual">
+            <div className="why-photo" role="img" aria-label="Clean, modern living room" />
+            <span className="why-photo-caption">Homes &amp; businesses · Perth</span>
+            <div className="why-guarantee">
+              <strong>100%</strong>
+              <span>Customer<br />satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <ul className="why-stats" aria-label="ShineX service benefits">
+          {trustPoints.map((point) => (
+            <li key={point}>
               <span aria-hidden="true">✓</span>
-              {x}
-            </li>
-          ))}
-        </ul>
-
-        <Button href="/about" variant="outline">Learn More About Us →</Button>
-      </div>
-
-      <div className="why-visual">
-        <div className="why-photo" role="img" aria-label="Clean, modern living room" />
-        <ul className="why-stats">
-          {stats.map((s) => (
-            <li key={s.label}>
-              <b aria-hidden="true">{s.icon}</b>
-              <span>
-                {s.value && <strong>{s.value}</strong>}
-                <small>{s.label}</small>
-              </span>
+              {point}
             </li>
           ))}
         </ul>
       </div>
-
-      {/* decorative wave stroke */}
-      <svg className="why-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="why-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="whyWaveStroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0079e9" stopOpacity="0" />
+          <linearGradient id="whyWaveGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#00a9ff" stopOpacity="0" />
             <stop offset="30%" stopColor="#00a9ff" />
             <stop offset="70%" stopColor="#56d2ff" />
-            <stop offset="100%" stopColor="#0079e9" stopOpacity="0" />
+            <stop offset="100%" stopColor="#00a9ff" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
-          className="why-wave-glow"
-          d="M0,90 C240,30 460,130 740,80 C1000,34 1220,20 1440,70"
+          d="M0 62 C220 18 460 96 720 58 C980 20 1220 22 1440 58"
           fill="none"
-          stroke="url(#whyWaveStroke)"
-          strokeWidth="8"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          d="M0,90 C240,30 460,130 740,80 C1000,34 1220,20 1440,70"
-          fill="none"
-          stroke="url(#whyWaveStroke)"
-          strokeWidth="2.5"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path
-          d="M0,108 C250,52 470,142 750,98 C1010,56 1230,42 1440,88"
-          fill="none"
-          stroke="#0b93ec"
-          strokeOpacity=".5"
-          strokeWidth="1.5"
+          stroke="url(#whyWaveGradient)"
+          strokeWidth="2"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
