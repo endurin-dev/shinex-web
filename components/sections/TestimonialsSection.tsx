@@ -82,6 +82,7 @@ export default function TestimonialsSection() {
   return (
     <section
       className="testimonials-section section-wrap ts-section"
+      data-scroll-reveal
       aria-labelledby="testimonials-heading"
     >
       <header className="ts-heading">

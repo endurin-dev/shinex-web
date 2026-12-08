@@ -2,7 +2,7 @@ import Button from "@/components/ui/Button";
 
 export default function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" data-scroll-reveal>
       <div className="hero-image" aria-label="Professional cleaner wiping a table" />
       <div className="hero-content">
         <div className="eyebrow">PROFESSIONAL CLEANING SERVICES <i /></div>

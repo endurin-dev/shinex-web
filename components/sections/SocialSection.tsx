@@ -1,11 +1,11 @@
 import Image from "next/image";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { MessageCircle, Share2, ThumbsUp } from "lucide-react";
 import { socials, type Social } from "@/data/socials";
 
-const perks = [
-  { icon: "✨", text: "Cleaning transformations" },
-  { icon: "🎬", text: "Behind the scenes" },
-  { icon: "🏷️", text: "Special offers" },
+const reasons = [
+  "Cleaning transformations",
+  "Behind-the-scenes moments",
+  "Tips and special offers",
 ];
 
 function SocialIcon({ id }: { id: Social["id"] }) {
@@ -16,123 +16,124 @@ function SocialIcon({ id }: { id: Social["id"] }) {
       </svg>
     );
   }
+
+  if (id === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="icon-stroke">
+        <rect x="3" y="3" width="18" height="18" rx="5.5" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="17.3" cy="6.7" r="1" className="icon-dot" />
+      </svg>
+    );
+  }
+
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="icon-stroke">
-      <rect x="3" y="3" width="18" height="18" rx="5.5" />
-      <circle cx="12" cy="12" r="4.2" />
-      <circle cx="17.3" cy="6.7" r="1" className="icon-dot" />
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.04 1.75 4.12 1.12 1.1 2.7 1.59 4.24 1.75v4.02c-1.44-.05-2.9-.35-4.22-.97-.57-.26-1.1-.6-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.8-1.36 3.95-1.33 1.98-3.65 3.26-6.03 3.29-1.47.08-2.96-.32-4.19-1.14-2.05-1.34-3.49-3.71-3.51-6.2-.02-.62-.03-1.24.01-1.85.21-2.21 1.3-4.29 3-5.73 1.93-1.67 4.66-2.43 7.18-2.01.02 1.48-.04 2.96-.04 4.44-1-.32-2.17-.23-3.05.38-.64.42-1.13 1.08-1.38 1.8-.21.52-.15 1.1-.15 1.65.24 1.65 1.84 3.04 3.54 2.89 1.13-.01 2.21-.67 2.8-1.63.19-.33.4-.67.41-1.05.1-1.86.06-3.72.07-5.58.01-4.18-.01-8.36.02-12.54z" />
     </svg>
   );
 }
 
 export default function SocialSection() {
   return (
-    <section className="social-section section-wrap" aria-label="Follow us on social media">
-      <div className="social-stage">
-        {/* decorative layers */}
-        <div className="social-dots" aria-hidden="true" />
-        <svg className="social-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="socialWaveStroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#0079e9" stopOpacity="0" />
-              <stop offset="30%" stopColor="#00a9ff" />
-              <stop offset="70%" stopColor="#56d2ff" />
-              <stop offset="100%" stopColor="#0079e9" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path className="social-wave-glow" d="M0,70 C260,10 480,110 760,60 C1020,14 1230,20 1440,64" fill="none" stroke="url(#socialWaveStroke)" strokeWidth="8" vectorEffect="non-scaling-stroke" />
-          <path d="M0,70 C260,10 480,110 760,60 C1020,14 1230,20 1440,64" fill="none" stroke="url(#socialWaveStroke)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-        </svg>
-
-        {/* LEFT TOP: text + buttons */}
-        <div className="social-info">
-          <SectionHeading
-            eyebrow="STAY CONNECTED"
-            title={<>Follow Us on <span className="blue-text">Social Media</span></>}
-          />
-          <p>
-            See our latest cleaning transformations, behind-the-scenes moments and special offers.
-            Follow ShineX Property Services and join our growing community across Perth.
+    <section
+      className="social-section section-wrap"
+      data-scroll-reveal
+      aria-labelledby="social-heading"
+    >
+      <div className="social-layout">
+        <div className="social-copy">
+          <p className="social-eyebrow">
+            <span aria-hidden="true" />
+            A little more ShineX
+          </p>
+          <h2 id="social-heading">
+            Follow along.
+            <span>Stay inspired.</span>
+          </h2>
+          <p className="social-intro">
+            Get a closer look at our work, meet the team behind the clean, and find
+            practical ideas for your home or business.
           </p>
 
-          <ul className="social-perks">
-            {perks.map((p) => (
-              <li key={p.text}>
-                <span aria-hidden="true">{p.icon}</span>
-                {p.text}
+          <ul className="social-reasons">
+            {reasons.map((reason) => (
+              <li key={reason}>
+                <span aria-hidden="true">✓</span>
+                {reason}
               </li>
             ))}
           </ul>
 
-          <ul className="social-list">
-            {socials.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`social-link social-link--${s.id}`}
-                  aria-label={`Follow ShineX on ${s.label}`}
-                >
-                  <span className="social-link-icon"><SocialIcon id={s.id} /></span>
-                  <span className="social-link-text">
-                    <strong>Follow on {s.label}</strong>
-                    <small>{s.handle}</small>
-                  </span>
-                  <span className="social-link-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
+          <div className="social-platforms" aria-label="Follow ShineX">
+            {socials.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`social-platform social-platform--${social.id}`}
+                aria-label={`Follow ShineX on ${social.label}`}
+              >
+                <span className="social-platform-icon">
+                  <SocialIcon id={social.id} />
+                </span>
+                <span className="social-platform-copy">
+                  <small>FOLLOW US ON</small>
+                  <strong>{social.label}</strong>
+                  <span>{social.handle}</span>
+                </span>
+                <span className="social-platform-arrow" aria-hidden="true">↗</span>
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
 
-        {/* LEFT BOTTOM: Facebook page rising from the card edge */}
-        <div className="social-phone">
-          <div className="phone-screen">
+        <aside className="social-feature" aria-label="ShineX social media video">
+          <div className="social-feature-heading">
             <Image
-              src="/images/social-media-transparent.png"
-              alt="ShineX Property Services Facebook page"
-              fill
-              sizes="(max-width: 900px) 45vw, 220px"
-              className="phone-media"
+              className="social-feature-logo"
+              src="/images/logo.jpg"
+              alt=""
+              width={110}
+              height={60}
+              aria-hidden="true"
+            />
+            <span>
+              <strong>ShineX Property Services</strong>
+              <small>Perth, Western Australia</small>
+            </span>
+            <span className="social-feature-live">
+              <i aria-hidden="true" /> Latest
+            </span>
+          </div>
+
+          <div className="social-feature-video">
+            <video
+              className="social-video"
+              src="/videos/social-media.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label="ShineX cleaning work and social media highlights"
             />
           </div>
-          <div className="social-note">
-            <strong>Join our community</strong>
-            <span>Updates, tips and offers for Perth homes and businesses.</span>
-          </div>
-        </div>
 
-        {/* RIGHT: landscape video */}
-        <div className="social-media">
-          <div className="social-glow" aria-hidden="true" />
-
-          <div className="video-ring">
-            <div className="video-frame">
-              <div className="video-bar" aria-hidden="true">
-                <i /><i /><i />
-                <span>ShineX Property Services</span>
-              </div>
-              <div className="video-wrap">
-                <video
-                  className="video-media"
-                  src="/videos/social-media.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="ShineX social media video"
-                />
-                <span className="video-badge"><i aria-hidden="true" /> Latest from ShineX</span>
-              </div>
+          <div className="social-feature-footer">
+            <div>
+              <strong>Good work deserves to be shared.</strong>
+              <span>Follow our latest projects and updates.</span>
             </div>
           </div>
 
-          <span className="social-chip social-chip--like">👍 Like</span>
-          <span className="social-chip social-chip--comment">💬 Comment</span>
-          <span className="social-chip social-chip--share">↗ Share</span>
-        </div>
+          <div className="social-post-actions" aria-hidden="true">
+            <span><ThumbsUp size={15} /> Like</span>
+            <span><MessageCircle size={15} /> Comment</span>
+            <span><Share2 size={15} /> Share</span>
+          </div>
+        </aside>
       </div>
     </section>
   );

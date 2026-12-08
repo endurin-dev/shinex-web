@@ -26,7 +26,7 @@ const trustPoints = [
 
 export default function WhyChooseSection() {
   return (
-    <section className="why-section" aria-label="Why choose ShineX">
+    <section className="why-section" data-scroll-reveal aria-label="Why choose ShineX">
       <div className="why-inner">
         <div className="why-main">
           <div className="why-copy">

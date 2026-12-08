@@ -5,6 +5,7 @@ import BeforeAfterSection from "@/components/sections/BeforeAfterSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import SocialSection from "@/components/sections/SocialSection";
 import CallToAction from "@/components/sections/CallToAction";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 import { BUSINESS } from "@/data/faqs";
 import { SERVICE_AREAS } from "@/data/service-areas";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
@@ -52,13 +53,14 @@ export default function HomePage() {
 
   return (
     <div className="home-page">
+      <ScrollReveal />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
       />
       <Hero />
       <ServicesSection />
-      <svg className="services-divider" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="services-divider" data-scroll-reveal viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="servicesWaveStroke" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#0079e9" stopOpacity="0" />
@@ -87,7 +89,7 @@ export default function HomePage() {
       <BeforeAfterSection />
        <SocialSection />
       <TestimonialsSection />
-      <div className="cta-wrap">
+      <div className="cta-wrap" data-scroll-reveal>
         <CallToAction />
       </div>
     </div>

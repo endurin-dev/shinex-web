@@ -1,12 +1,13 @@
 import SectionHeading from "@/components/ui/SectionHeading";
 import CompareSlider from "@/components/ui/CompareSlider";
 import { getPublicGallery } from "@/lib/content-store";
+import Link from "next/link";
 
 export default async function BeforeAfterSection() {
   const items = await getPublicGallery();
 
   return (
-    <section className="gallery-section section-wrap" aria-label="Before and after gallery">
+    <section className="gallery-section section-wrap" data-scroll-reveal aria-label="Before and after gallery">
       <SectionHeading
         centered
         title={<>Before-and-After Cleaning Gallery</>}
@@ -14,12 +15,15 @@ export default async function BeforeAfterSection() {
       />
 
       <div className="before-grid">
-        {items.map((item) => (
+        {items.slice(0, 4).map((item) => (
           <CompareSlider key={item.title} {...item} />
         ))}
       </div>
 
       <p className="gallery-hint">Drag the slider on each photo to compare</p>
+      <Link className="button button--outline gallery-view-all" href="/gallery">
+        View all before-and-after photos <span aria-hidden="true">→</span>
+      </Link>
     </section>
   );
 }
