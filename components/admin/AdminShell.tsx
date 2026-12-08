@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 
-export type AdminSection = "overview" | "packages" | "gallery" | "quotes" | "bookings";
+export type AdminSection = "overview" | "packages" | "gallery" | "quotes" | "bookings" | "account";
 
 const links: { id: AdminSection; label: string; icon: string }[] = [
   { id: "overview", label: "Overview", icon: "⌂" },
@@ -11,6 +11,7 @@ const links: { id: AdminSection; label: string; icon: string }[] = [
   { id: "gallery", label: "Before & after", icon: "▧" },
   { id: "quotes", label: "Quote requests", icon: "✉" },
   { id: "bookings", label: "Bookings", icon: "▣" },
+  { id: "account", label: "Account", icon: "⚙" },
 ];
 
 export default function AdminShell({

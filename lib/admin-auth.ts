@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
+import { query } from "@/lib/db";
 
 export const ADMIN_COOKIE = "shinex_admin_session";
 export const ADMIN_SESSION_SECONDS = 60 * 60 * 8;
@@ -19,14 +20,17 @@ function sign(payload: string) {
 }
 
 export async function verifyAdminCredentials(email: string, password: string) {
-  const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
-  if (!configuredEmail || !passwordHash) {
-    throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD_HASH to enable admin login.");
+  const normalizedEmail = email.trim().toLowerCase();
+  const result = await query<{ email: string; password_hash: string }>(
+    "SELECT email, password_hash FROM admin_accounts WHERE id = 1",
+  );
+  const account = result.rows[0];
+  if (!account) {
+    throw new Error("Admin account is not configured.");
   }
 
-  const passwordMatches = await bcrypt.compare(password, passwordHash);
-  return email.trim().toLowerCase() === configuredEmail && passwordMatches;
+  const passwordMatches = await bcrypt.compare(password, account.password_hash);
+  return normalizedEmail === account.email.trim().toLowerCase() && passwordMatches;
 }
 
 export function createAdminSession(email: string) {
@@ -59,7 +63,7 @@ export function verifyAdminSession(token?: string) {
     const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as SessionPayload;
     return (
       typeof payload.email === "string" &&
-      payload.email === process.env.ADMIN_EMAIL?.trim().toLowerCase() &&
+      payload.email.length > 0 &&
       Number.isFinite(payload.expiresAt) &&
       payload.expiresAt > Date.now()
     );

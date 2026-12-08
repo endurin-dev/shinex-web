@@ -156,6 +156,11 @@ export default function AdminDashboard() {
   const [packageImagePreview, setPackageImagePreview] = useState("");
   const [galleryDraft, setGalleryDraft] = useState<GalleryDraft>(emptyGalleryDraft);
   const [galleryReset, setGalleryReset] = useState(0);
+  const [accountEmail, setAccountEmail] = useState("");
+  const [accountEmailDraft, setAccountEmailDraft] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   useEffect(() => {
     if (!packageImageFile) {
@@ -170,18 +175,21 @@ export default function AdminDashboard() {
   const loadData = useCallback(async () => {
     setPageError("");
     try {
-      const [summaryResult, packageResult, galleryResult, quoteResult, bookingResult] = await Promise.all([
+      const [summaryResult, packageResult, galleryResult, quoteResult, bookingResult, accountResult] = await Promise.all([
         requestJson<Summary>("/api/admin/summary"),
         requestJson<{ packages: AdminPackage[] }>("/api/admin/packages"),
         requestJson<{ items: GalleryItem[] }>("/api/admin/gallery"),
         requestJson<{ requests: QuoteRequest[] }>("/api/admin/quotes"),
         requestJson<{ bookings: BookingRequest[] }>("/api/admin/bookings"),
+        requestJson<{ account: { email: string } }>("/api/admin/account"),
       ]);
       setSummary(summaryResult);
       setPackages(packageResult.packages);
       setGallery(galleryResult.items);
       setQuotes(quoteResult.requests);
       setBookings(bookingResult.bookings);
+      setAccountEmail(accountResult.account.email);
+      setAccountEmailDraft(accountResult.account.email);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Could not load admin data.";
       setPageError(message);
@@ -199,6 +207,7 @@ export default function AdminDashboard() {
     gallery: "Before & after",
     quotes: "Quote requests",
     bookings: "Booking requests",
+    account: "Admin account",
   })[section], [section]);
 
   async function logout() {
@@ -208,6 +217,40 @@ export default function AdminDashboard() {
       router.refresh();
     } catch (error) {
       setPageError(error instanceof Error ? error.message : "Could not sign out.");
+    }
+  }
+
+  async function saveAccount(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (newPassword && newPassword !== confirmPassword) {
+      setPageError("New password and confirmation do not match.");
+      return;
+    }
+    setWorking(true);
+    setPageError("");
+    try {
+      const result = await requestJson<{ ok: boolean; account: { email: string } }>(
+        "/api/admin/account",
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: accountEmailDraft,
+            currentPassword,
+            newPassword,
+          }),
+        },
+      );
+      setAccountEmail(result.account.email);
+      setAccountEmailDraft(result.account.email);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      showNotice("Admin account updated.");
+    } catch (error) {
+      setPageError(error instanceof Error ? error.message : "Could not update admin account.");
+    } finally {
+      setWorking(false);
     }
   }
 
@@ -553,6 +596,74 @@ export default function AdminDashboard() {
           ) : (
             <div className="admin-empty">No booking requests yet. New requests will appear here.</div>
           )}
+        </section>
+      )}
+
+      {!loading && section === "account" && (
+        <section className="admin-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Sign-in credentials</h2>
+              <p>Manage the email and password used to access the admin workspace.</p>
+            </div>
+          </div>
+          <form className="admin-editor" onSubmit={saveAccount}>
+            <div className="admin-form-grid">
+              <label>
+                Admin email
+                <input
+                  type="email"
+                  autoComplete="username"
+                  value={accountEmailDraft}
+                  onChange={(event) => setAccountEmailDraft(event.target.value)}
+                  maxLength={254}
+                  required
+                />
+              </label>
+              <div className="admin-wide-field">
+                <small>Current login: {accountEmail}</small>
+              </div>
+              <label>
+                Current password
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                  maxLength={200}
+                  placeholder="Required only to change password"
+                />
+              </label>
+              <label>
+                New password
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                  minLength={newPassword ? 12 : undefined}
+                  maxLength={200}
+                  placeholder="Leave blank to keep current password"
+                />
+              </label>
+              <label>
+                Confirm new password
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  minLength={newPassword ? 12 : undefined}
+                  maxLength={200}
+                />
+              </label>
+            </div>
+            <div className="admin-editor-actions">
+              <button type="submit" className="admin-primary-button" disabled={working}>
+                {working ? "Saving…" : "Save account"}
+              </button>
+            </div>
+          </form>
         </section>
       )}
     </AdminShell>
