@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   description:
     "Professional cleaning services in Perth, WA. ShineX cleans homes, offices, restaurants and more. We don’t just clean, we make it shine.",
   applicationName: "ShineX Property Services",
+  icons: {
+    icon: "/images/logo.jpg",
+    shortcut: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
   openGraph: {
     title: "Cleaning Services Perth | ShineX Property Services",
     description:
