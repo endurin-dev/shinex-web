@@ -22,9 +22,10 @@ export default function ServicesSection() {
             <Link href="/services" className="service-card">
               <div className="service-photo" style={{ backgroundImage: `url("${s.image}")` }} aria-hidden="true" />
               <div className="service-card-info">
-                <h3>
-                  {s.title}
-                </h3>
+                <div className="service-card-copy">
+                  <h3>{s.title}</h3>
+                  <p>{s.description}</p>
+                </div>
                 <span className="service-arrow" aria-hidden="true">→</span>
               </div>
             </Link>

@@ -170,30 +170,29 @@
   width: min(290px, 80%);
   min-height: 260px;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
+  overflow: hidden;
   padding: 1.6rem;
   border: 1px solid rgba(130, 205, 250, 0.34);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(17, 54, 83, 0.94), rgba(5, 23, 42, 0.96));
+  /* top layer: dark shading, bottom layer: image */
+  background:
+    linear-gradient(to top, rgba(3, 14, 28, 0.92) 0%, rgba(4, 19, 38, 0.7) 45%, rgba(4, 19, 38, 0.35) 100%),
+    url("/images/services.webp") center / cover no-repeat;
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.06);
   transform: rotate(3deg);
 }
 
-.svc-visual-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  margin-bottom: 1.4rem;
-  border: 1px solid rgba(93, 201, 255, 0.35);
-  border-radius: 14px;
-  color: #76ddff;
-  background: rgba(30, 144, 205, 0.15);
+.svc-visual-card strong,
+.svc-visual-card small,
+.svc-visual-caption {
+  position: relative;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 .svc-visual-card small,
 .svc-visual-caption {
-  color: #8db4d0;
+  color: #c3dcee;
   font-size: 0.55rem;
   font-weight: 800;
   letter-spacing: 0.13em;

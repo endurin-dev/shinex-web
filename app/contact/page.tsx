@@ -58,7 +58,6 @@ export default async function ContactPage({ searchParams }: Props) {
             </div>
           </div>
           <aside className="contact-brand-card">
-            <span className="contact-brand-mark" aria-hidden="true">✦</span>
             <span className="contact-brand-name">SHINEX CLEANING SERVICES</span>
             <p className="contact-brand-owner">
               {BUSINESS.contactName}

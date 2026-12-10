@@ -251,7 +251,7 @@
   position:relative;
   inset:auto;
   display:flex;
-  min-height:78px;
+  min-height:108px;
   align-items:center;
   justify-content:space-between;
   flex-direction:row;
@@ -261,12 +261,21 @@
   background:linear-gradient(110deg, #081f33, #061a2b);
 }
 
+.service-card-copy { min-width:0; }
+
 .services-section .service-card h3 {
   margin:0;
   color:#f1f7fc;
   font-size:clamp(14px, 1.15vw, 17px);
   line-height:1.35;
   font-weight:700;
+}
+
+.services-section .service-card p {
+  margin:6px 0 0;
+  color:#aebfd0;
+  font-size:12px;
+  line-height:1.45;
 }
 
 .service-arrow {
@@ -1906,104 +1915,50 @@
 }
 
 
-/* =====================================
-   CALL TO ACTION (redesign)
-   Add after the old .cta-band rules (it overrides them).
-   You can delete the old .cta-house, .cta-title and .cta-contact rules.
-===================================== */
+/* Call to action */
 
 .cta-band.cta2 {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: initial;
-  gap: clamp(24px, 4vw, 64px);
+  gap: clamp(28px, 4vw, 56px);
   min-height: 0;
-  padding: clamp(28px, 4vw, 56px) clamp(22px, 4vw, 60px);
-  border-radius: 30px;
-  border: 1px solid #14c5ff;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(86, 210, 255, 0.35), transparent 55%),
-    radial-gradient(ellipse at 0 100%, rgba(0, 20, 50, 0.55), transparent 60%),
-    linear-gradient(105deg, #00a9f7, #0066c8 48%, #004b9b);
-  box-shadow: 0 0 40px rgba(0, 139, 255, 0.35), 0 26px 60px rgba(0, 0, 0, 0.45);
+  padding: clamp(30px, 4vw, 48px) clamp(24px, 4vw, 52px);
+  border: 1px solid rgba(20, 197, 255, 0.24);
+  border-radius: 20px;
+  background: linear-gradient(125deg, #061a2b, #092b4a);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
 }
-/* remove the old dotted circles from .cta-band */
+
 .cta-band.cta2::before,
 .cta-band.cta2::after {
   display: none;
 }
 
-/* ---------- Decoration ---------- */
-
-.cta2-ring {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  border: 14px dotted rgba(75, 210, 255, 0.28);
-  pointer-events: none;
-}
-.cta2-ring--a { width: 220px; height: 220px; left: -90px; top: -100px; }
-.cta2-ring--b { width: 280px; height: 280px; right: -110px; bottom: -140px; border-style: solid; border-width: 2px; border-color: rgba(255, 255, 255, 0.22); }
-
-.cta2-dots {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1.5px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(110deg, transparent 35%, #000 100%);
-  mask-image: linear-gradient(110deg, transparent 35%, #000 100%);
-}
-
-/* ---------- Copy ---------- */
+/* Copy */
 
 .cta2-copy { min-width: 0; }
 
 .cta2-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 15px;
-  border-radius: 30px;
+  display: inline-block;
+  padding-left: 10px;
+  border-left: 2px solid var(--cyan);
+  color: #8ddfff;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #fff;
-  background: rgba(0, 19, 38, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(6px);
 }
-.cta2-badge i { font-style: normal; color: #ffe066; }
 
 .cta2-copy h2 {
   margin: 16px 0 12px;
-  font-size: clamp(28px, 3.4vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -1.2px;
-  font-weight: 900;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+  font-weight: 700;
   text-wrap: balance;
-}
-.cta2-copy h2 em {
-  position: relative;
-  font-style: italic;
-  color: #fff;
-}
-.cta2-copy h2 em::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 6px;
-  border-top: 4px solid #ffe066;
-  border-radius: 50%;
-  transform: rotate(-2deg);
 }
 
 .cta2-copy > p {
@@ -2011,7 +1966,7 @@
   margin: 0 0 22px;
   font-size: clamp(14px, 1.2vw, 16px);
   line-height: 1.65;
-  color: #e6f6ff;
+  color: #d5e2f0;
 }
 
 .cta2-perks {
@@ -2037,24 +1992,21 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  font-size: 11px;
-  font-weight: 900;
-  color: #0079e9;
-  background: #fff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  color: var(--cyan);
+  background: rgba(0, 169, 255, 0.14);
+  border: 1px solid rgba(0, 169, 255, 0.32);
 }
 
-/* ---------- Actions ---------- */
+/* Actions */
 
 .cta2-actions {
   display: grid;
   gap: 12px;
-  padding: clamp(16px, 2vw, 24px);
-  border-radius: 24px;
-  background: rgba(0, 19, 38, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 14px;
+  background: rgba(0, 19, 38, 0.58);
+  border: 1px solid #1e4868;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .cta2-tile {
@@ -2062,17 +2014,16 @@
   align-items: center;
   gap: 14px;
   min-width: 0;
-  padding: 13px 16px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #071d31;
+  border: 1px solid #23445f;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 .cta2-tile:hover,
 .cta2-tile:focus-visible {
-  transform: translateY(-3px);
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #fff;
+  background: #0b2b45;
+  border-color: var(--cyan);
 }
 .cta2-tile:focus-visible,
 .cta2-button:focus-visible {
@@ -2084,13 +2035,11 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  font-size: 19px;
-  background: #fff;
-  color: #0079e9;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #8ddfff;
+  background: #0b3d5d;
 }
 .cta2-tile-text { min-width: 0; flex: 1; }
 .cta2-tile-text small {
@@ -2099,7 +2048,7 @@
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #bfe9ff;
+  color: #8daec7;
 }
 .cta2-tile-text strong {
   display: block;
@@ -2117,40 +2066,34 @@
 
 .cta2-button {
   width: 100%;
-  padding: 16px 24px;
+  padding: 14px 20px;
   font-size: 14px;
-  border-radius: 40px;
+  border-radius: 9px;
+}
+
+.cta2-button.button--light {
+  color: #fff;
+  background: linear-gradient(110deg, #00aaff, #0079e9);
+  box-shadow: 0 4px 14px rgba(0, 121, 233, 0.24);
 }
 
 .cta2-note {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   margin: 2px 0 0;
   font-size: 11px;
   font-weight: 600;
-  color: #d5efff;
-}
-.cta2-note i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2ee59d;
-  box-shadow: 0 0 0 0 rgba(46, 229, 157, 0.6);
-  animation: cta2-pulse 1.8s ease-out infinite;
-}
-@keyframes cta2-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(46, 229, 157, 0.6); }
-  100% { box-shadow: 0 0 0 9px rgba(46, 229, 157, 0); }
+  color: #a9bed0;
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 
 @media (max-width: 900px) {
   .cta-band.cta2 {
     grid-template-columns: 1fr;
-    border-radius: 24px;
+    border-radius: 18px;
   }
   .cta2-copy > p,
   .cta2-perks { max-width: none; }
@@ -2159,11 +2102,11 @@
 @media (max-width: 560px) {
   .cta-band.cta2 {
     flex-wrap: initial;
-    padding: 26px 18px;
-    border-radius: 20px;
+    padding: 24px 18px;
+    border-radius: 16px;
   }
   .cta2-perks { grid-template-columns: 1fr; }
-  .cta2-actions { padding: 14px; border-radius: 20px; }
+  .cta2-actions { padding: 13px; border-radius: 12px; }
   .cta2-tile { padding: 11px 12px; gap: 11px; }
   .cta2-tile-icon { width: 40px; height: 40px; }
   .cta2-tile-arrow { display: none; }
@@ -2171,104 +2114,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta2-note i { animation: none; }
   .cta2-tile, .cta2-tile-arrow { transition: none; }
-  .cta2-tile:hover { transform: none; }
 }
 
-
-/* =====================================
-   CTA – blend into page background
-   Paste AFTER cta.css (it overrides the bright blue band).
-===================================== */
-
-.cta-band.cta2 {
-  /* same colour as the page (--bg #001326), so edges disappear */
-  background:
-    radial-gradient(ellipse 60% 90% at 88% 50%, rgba(0, 169, 255, 0.22), transparent 70%),
-    radial-gradient(ellipse 45% 80% at 8% 40%, rgba(0, 121, 233, 0.14), transparent 70%),
-    var(--bg);
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* thin glowing hairlines top & bottom instead of a boxed border */
-.cta-band.cta2::before,
-.cta-band.cta2::after {
-  display: block;
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  width: auto;
-  height: 1px;
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(90deg, transparent, rgba(0, 169, 255, 0.55), transparent);
-  z-index: -1;
-  pointer-events: none;
-}
-.cta-band.cta2::before { top: 0; }
-.cta-band.cta2::after { bottom: 0; top: auto; right: 0; }
-
-/* decoration softened to fit the dark theme */
-.cta2-ring { border-color: rgba(0, 169, 255, 0.16); }
-.cta2-ring--b { border-color: rgba(0, 169, 255, 0.2); }
-.cta2-dots { background-image: radial-gradient(rgba(86, 210, 255, 0.2) 1px, transparent 1.5px); }
-
-/* copy */
-.cta2-copy > p { color: #d5e2f0; }
-.cta2-copy h2 em::after { border-top-color: var(--blue); }
-.cta2-badge {
-  color: var(--cyan);
-  background: rgba(0, 24, 43, 0.7);
-  border-color: rgba(0, 157, 255, 0.4);
-}
-.cta2-badge i { color: var(--cyan); }
-.cta2-perks span {
-  color: #fff;
-  background: linear-gradient(135deg, #00b5ff, #0079e9);
-  box-shadow: 0 0 12px #00aaff66;
-}
-
-/* actions panel – same navy panel look as the rest of the site */
-.cta2-actions {
-  background: linear-gradient(140deg, #092b4a, #00172c);
-  border: 1px solid #148ed0;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  backdrop-filter: none;
-}
-.cta2-tile {
-  background: #00182b;
-  border-color: #0e4a73;
-}
-.cta2-tile:hover,
-.cta2-tile:focus-visible {
-  background: #0b3657;
-  border-color: var(--cyan);
-}
-.cta2-tile-icon {
-  color: #fff;
-  background: linear-gradient(135deg, #00aaff, #0079e9);
-  box-shadow: 0 0 14px #00aaff66;
-}
-.cta2-tile-text small { color: #8daec7; }
-
-/* primary blue button instead of white */
-.cta2-button.button--light {
-  background: linear-gradient(110deg, #00aaff, #0079e9);
-  color: #fff;
-  box-shadow: 0 5px 18px #009eff55;
-}
-.cta2-note { color: #8daec7; }
-
-@media (max-width: 900px) {
-  .cta-band.cta2 { border-radius: 0; }
-}
-@media (max-width: 560px) {
-  .cta-band.cta2 { border-radius: 0; }
-}
 
 /* ---------- Footer redesign ---------- */
 
@@ -2624,25 +2472,46 @@ body:has(.admin-root) .site-footer,
 body:has(.admin-root) .chat-widget,
 body:has(.admin-root) .whatsapp-float { display: none; }
 .admin-root { min-height: 100vh; background: #f3f6fa; color: #152b40; }
-.admin-shell { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0, 1fr); background: #f3f6fa; color: #152b40; }
-.admin-sidebar { position: sticky; top: 0; height: 100vh; padding: 27px 18px 20px; display: flex; flex-direction: column; background: #071b2e; color: #e8f2fb; }
-.admin-sidebar .brand-image-link { margin: 0 0 44px 4px; }
-.admin-sidebar .brand-image { width: 184px; height: 62px; }
-.admin-sidebar-label { margin: 0 0 10px 12px; color: #6e8aa3; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; }
-.admin-sidebar nav { display: grid; gap: 5px; }
+.admin-shell { min-height: 100vh; display: grid; grid-template-columns: 260px minmax(0, 1fr); background: #f3f6fa; color: #152b40; transition: grid-template-columns .22s ease; }
+.admin-shell--collapsed { grid-template-columns: 82px minmax(0, 1fr); }
+.admin-sidebar { position: sticky; top: 0; height: 100vh; padding: 22px 15px 18px; display: flex; flex-direction: column; background: #050607; color: #e8f2fb; border-right: 1px solid #202326; box-shadow: 8px 0 30px #07111b0a; }
+.admin-sidebar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 62px; margin: 0 0 34px 3px; }
+.admin-sidebar .brand-image-link { min-width: 0; margin: 0; }
+.admin-sidebar .brand-image { width: 184px; height: 62px; object-fit: contain; }
+.admin-sidebar-monogram { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #263541; border-radius: 13px; color: #fff; background: linear-gradient(145deg, #102637, #07111a); font-size: 15px; font-weight: 900; letter-spacing: -1px; text-decoration: none; }
+.admin-sidebar-toggle { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid #293138; border-radius: 10px; color: #b7c8d8; background: #111416; font-size: 20px; cursor: pointer; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.admin-sidebar-toggle:hover { color: white; border-color: #168fc4; background: #102331; }
+.admin-sidebar-label { margin: 0 0 10px 12px; color: #687783; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; }
+.admin-sidebar nav { display: grid; gap: 6px; }
 .admin-sidebar nav button,
 .admin-sidebar-bottom button,
-.admin-sidebar-bottom a { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 9px; color: #b7c8d8; background: transparent; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; }
+.admin-sidebar-bottom a { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 10px; color: #aab8c3; background: transparent; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; transition: color .18s ease, background .18s ease, transform .18s ease; }
+.admin-sidebar nav button { position: relative; }
 .admin-sidebar nav button:hover,
-.admin-sidebar nav button.is-active { color: #fff; background: #123b5a; }
-.admin-sidebar nav button.is-active { box-shadow: inset 3px 0 #13aaff; }
-.admin-sidebar nav button>span { width: 20px; text-align: center; color: #76caff; font-size: 17px; }
+.admin-sidebar nav button.is-active { color: #fff; background: linear-gradient(100deg, #112b3a, #10191f); }
+.admin-sidebar nav button.is-active { box-shadow: inset 3px 0 #27b8f2; }
+.admin-sidebar nav button>span:first-child { flex: 0 0 20px; width: 20px; text-align: center; color: #8ba3b5; font-size: 17px; transition: color .18s ease; }
+.admin-sidebar nav button:hover>span:first-child,
+.admin-sidebar nav button.is-active>span:first-child { color: #56ceff; }
 .admin-sidebar nav button>i { margin-left: auto; color: #42c7ff; font-size: 8px; }
-.admin-sidebar-bottom { display: grid; gap: 4px; margin-top: auto; border-top: 1px solid #1b3851; padding-top: 14px; }
+.admin-sidebar-bottom { display: grid; gap: 5px; margin-top: auto; border-top: 1px solid #23282c; padding-top: 14px; }
 .admin-sidebar-bottom button,
 .admin-sidebar-bottom a { padding: 10px 12px; font-size: 12px; }
 .admin-sidebar-bottom button:hover,
-.admin-sidebar-bottom a:hover { color: #fff; background: #123b5a; }
+.admin-sidebar-bottom a:hover { color: #fff; background: #15191c; }
+.admin-sidebar-bottom> a>span:first-child,
+.admin-sidebar-bottom>button>span:first-child { flex: 0 0 20px; width: 20px; text-align: center; font-size: 16px; }
+.admin-shell--collapsed .admin-sidebar { padding-right: 12px; padding-left: 12px; }
+.admin-shell--collapsed .admin-sidebar-top { flex-direction: column; justify-content: flex-start; margin: 0 0 28px; }
+.admin-shell--collapsed .admin-sidebar-label,
+.admin-shell--collapsed .admin-nav-label { display: none; }
+.admin-shell--collapsed .admin-sidebar nav button,
+.admin-shell--collapsed .admin-sidebar-bottom button,
+.admin-shell--collapsed .admin-sidebar-bottom a { justify-content: center; padding-right: 8px; padding-left: 8px; }
+.admin-shell--collapsed .admin-sidebar nav button>span:first-child,
+.admin-shell--collapsed .admin-sidebar-bottom> a>span:first-child,
+.admin-shell--collapsed .admin-sidebar-bottom>button>span:first-child { flex: 0 0 auto; width: auto; }
+.admin-shell--collapsed .admin-sidebar nav button>i { position: absolute; top: 8px; right: 8px; margin: 0; }
 .admin-content { min-width: 0; padding: 42px clamp(22px, 4vw, 58px); }
 .admin-page-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 0 0 28px; }
 .admin-eyebrow { color: #1685be; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; }
@@ -2811,9 +2680,9 @@ body:has(.admin-root) .whatsapp-float { display: none; }
 .contact-success p { color: #c2d2e3; line-height: 1.6; }
 .contact-success a { display: inline-block; margin-top: 10px; color: #6bd7ff; font-weight: 700; }
 @media (max-width: 900px) {
-  .admin-shell { grid-template-columns: 205px minmax(0, 1fr); }
+  .admin-shell { grid-template-columns: 240px minmax(0, 1fr); }
   .admin-sidebar { padding-left: 13px; padding-right: 13px; }
-  .admin-sidebar .brand-image { width: 170px; }
+  .admin-sidebar .brand-image { width: 160px; }
   .admin-content { padding: 30px 22px; }
   .admin-quote-main { grid-template-columns: 1fr 1fr; }
   .admin-quote-actions { justify-content: flex-start; }
@@ -2822,14 +2691,18 @@ body:has(.admin-root) .whatsapp-float { display: none; }
 }
 @media (max-width: 650px) {
   .admin-shell { display: block; }
-  .admin-sidebar { position: relative; height: auto; padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; }
-  .admin-sidebar .brand-image-link { grid-column: 1 / -1; margin: 0; }
+  .admin-sidebar { position: relative; height: auto; padding: 10px 14px; display: flex; gap: 0; }
+  .admin-sidebar-top { min-height: 48px; margin: 0; }
   .admin-sidebar .brand-image { width: 145px; height: 48px; }
-  .admin-sidebar-label,.admin-sidebar-bottom { display: none; }
-  .admin-sidebar nav { display: flex; min-width: 0; overflow-x: auto; gap: 5px; }
-  .admin-sidebar nav button { flex: 0 0 auto; gap: 6px; padding: 9px; font-size: 10px; white-space: nowrap; }
-  .admin-sidebar nav button>span { width: 14px; font-size: 14px; }
-  .admin-sidebar nav button.is-active { box-shadow: inset 0 -2px #13aaff; }
+  .admin-sidebar-label { display: none; }
+  .admin-sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+  .admin-sidebar nav button { min-width: 0; gap: 8px; padding: 10px; font-size: 11px; }
+  .admin-sidebar nav button>span:first-child { flex-basis: 18px; width: 18px; font-size: 15px; }
+  .admin-sidebar nav button.is-active { box-shadow: inset 3px 0 #13aaff; }
+  .admin-sidebar-bottom { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; padding-top: 8px; }
+  .admin-shell--collapsed .admin-sidebar-top { flex-direction: row; justify-content: space-between; margin: 0; }
+  .admin-shell--collapsed .admin-sidebar nav,
+  .admin-shell--collapsed .admin-sidebar-bottom { display: none; }
   .admin-content { padding: 23px 14px 35px; }
   .admin-page-heading { align-items: flex-start; margin-bottom: 20px; }
   .admin-secure-pill { display: none; }
@@ -3306,5 +3179,63 @@ body:has(.admin-root) .whatsapp-float { display: none; }
   .site-header.site-header--redesigned .main-nav a,
   .site-header.site-header--redesigned .header-quote {
     transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-header.site-header--redesigned .menu-toggle {
+    order: 3;
+    width: 44px;
+    height: 44px;
+    margin-left: 0;
+  }
+
+  .site-header.site-header--redesigned .header-actions {
+    order: 2;
+  }
+
+  .site-header.site-header--redesigned .main-nav a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-buttons .button {
+    width: min(100%, 290px);
+    max-width: 100%;
+    min-height: 48px;
+    height: auto;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 760px) {
+  .chat-widget {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .chat-toggle {
+    width: 50px;
+    min-width: 50px;
+    height: 50px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .chat-toggle-label {
+    display: none;
+  }
+
+  .chat-panel {
+    height: min(560px, calc(100vh - 100px));
+    height: min(560px, calc(100dvh - 100px));
   }
 }

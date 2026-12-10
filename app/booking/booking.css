@@ -459,6 +459,12 @@
     grid-column: auto;
   }
 
+  .booking-fields input:not([type="checkbox"]):not([type="radio"]),
+  .booking-fields select,
+  .booking-fields textarea {
+    font-size: 16px;
+  }
+
   .booking-review dl {
     grid-template-columns: minmax(88px, 0.65fr) minmax(0, 1.35fr);
     gap: 8px 10px;

@@ -81,7 +81,6 @@ export default async function ServicesPage() {
             <div className="svc-visual-ring svc-visual-ring--outer" />
             <div className="svc-visual-ring svc-visual-ring--inner" />
             <div className="svc-visual-card">
-              <span className="svc-visual-icon"><Sparkles size={27} /></span>
               <small>SHINEX PROPERTY SERVICES</small>
               <strong>Thoughtful cleaning<br />for every space.</strong>
               <span className="svc-visual-rule" />

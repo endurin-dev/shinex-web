@@ -134,32 +134,25 @@
 .contact-brand-card {
   position: relative;
   display: flex;
-  min-height: 225px;
+  min-height: 260px;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
+  overflow: hidden;
   padding: 1.5rem;
   border: 1px solid rgba(130, 205, 250, 0.34);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(17, 54, 83, 0.94), rgba(5, 23, 42, 0.96));
+  /* top layer: dark shading, bottom layer: image */
+  background:
+    linear-gradient(to top, rgba(3, 14, 28, 0.92) 0%, rgba(4, 19, 38, 0.7) 45%, rgba(4, 19, 38, 0.35) 100%),
+    url("/images/contact-us.webp") center / cover no-repeat;
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.32), inset 0 1px rgba(255, 255, 255, 0.06);
   transform: rotate(2deg);
 }
 
-.contact-brand-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  margin-bottom: 1.15rem;
-  border: 1px solid rgba(93, 201, 255, 0.35);
-  border-radius: 13px;
-  color: #76ddff;
-  background: rgba(30, 144, 205, 0.15);
-  font-size: 1.35rem;
-}
+.contact-brand-card > * { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
 
 .contact-brand-name {
-  color: #8db4d0;
+  color: #c3dcee;
   font-size: 0.56rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -175,7 +168,7 @@
 .contact-brand-owner small {
   display: block;
   margin-top: 0.18rem;
-  color: #a4c4d9;
+  color: #c3dcee;
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -183,7 +176,7 @@
 
 .contact-brand-card>.contact-brand-tagline {
   margin: 0.9rem 0 0.75rem;
-  color: #c6d9e8;
+  color: #e0edf7;
   font-size: 0.86rem;
   font-weight: 650;
   line-height: 1.2;
@@ -405,6 +398,9 @@
   .contact-main { gap: 2rem; padding-block: 2.5rem; }
   .contact-meta-grid { grid-template-columns: 1fr; }
   .contact-next-inner { align-items: flex-start; flex-direction: column; gap: 1.2rem; padding-block: 1.6rem; }
+  .contact-page-shell .contact-form input,
+  .contact-page-shell .contact-form select,
+  .contact-page-shell .contact-form textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
