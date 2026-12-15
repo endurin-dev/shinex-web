@@ -26,7 +26,7 @@ export default async function PricingPage() {
   const packages = await getPublicPackages();
 
   return (
-    <main className="pricing-page">
+    <div className="pricing-page">
       <section className="pk-wrap pk-hero" aria-labelledby="pk-hero-title">
         <div className="pk-hero-copy">
           <span className="pk-hero-kicker">SHINEX PROPERTY SERVICES · PERTH, WA</span>
@@ -63,6 +63,6 @@ export default async function PricingPage() {
           </ol>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

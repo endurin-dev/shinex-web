@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Props = { title: string; before: string; after: string };
@@ -9,8 +10,8 @@ export default function CompareSlider({ title, before, after }: Props) {
 
   return (
     <figure className="compare" style={{ "--pos": `${pos}%` } as React.CSSProperties}>
-      <div className="compare-img" style={{ backgroundImage: `url("${after}")` }} />
-      <div className="compare-img compare-before" style={{ backgroundImage: `url("${before}")` }} />
+      <Image className="compare-img" src={after} alt={`${title} after cleaning`} width={800} height={640} sizes="(max-width: 560px) 100vw, 25vw" />
+      <Image className="compare-img compare-before" src={before} alt={`${title} before cleaning`} width={800} height={640} sizes="(max-width: 560px) 100vw, 25vw" />
 
       <span className="compare-tag compare-tag--before">Before</span>
       <span className="compare-tag compare-tag--after">After</span>

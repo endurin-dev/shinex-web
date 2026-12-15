@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import ServicesSection from "@/components/sections/ServicesSection";
 import WhyChooseSection from "@/components/sections/WhyChooseSection";
@@ -8,14 +9,20 @@ import CallToAction from "@/components/sections/CallToAction";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { BUSINESS } from "@/data/faqs";
 import { SERVICE_AREAS } from "@/data/service-areas";
+import { socials } from "@/data/socials";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
-export const metadata = createPageMetadata({
-  title: "Cleaning Services Perth",
-  description:
-    "ShineX provides professional residential, end-of-lease, office, restaurant, window, pressure and specialist cleaning across Perth, WA.",
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Home & Business Cleaning Perth",
+    description:
+      "ShineX provides professional residential, end-of-lease, office, restaurant, window, pressure and specialist cleaning across Perth, WA.",
+    path: "/",
+  }),
+  title: {
+    absolute: "Home & Business Cleaning Perth | ShineX Property Services",
+  },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -28,9 +35,12 @@ export default function HomePage() {
     url: SITE_URL,
     telephone: "+61 405 101 516",
     email: BUSINESS.email,
+    logo: new URL("/images/logo.jpg", SITE_URL).toString(),
+    image: new URL("/images/hero-placeholder.webp", SITE_URL).toString(),
     slogan: "We don’t just clean, we make it shine.",
     description:
-      "Residential, commercial, end-of-lease and specialist cleaning services in Perth, Western Australia.",
+      "Residential, commercial, end-of-lease and specialist cleaning services in Perth, Western Australia. Monday to Saturday, 7:00 AM to 7:00 PM; Sunday by appointment.",
+    openingHours: "Mo-Sa 07:00-19:00",
     areaServed: SERVICE_AREAS.map((name) => ({ "@type": "Place", name })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -48,7 +58,9 @@ export default function HomePage() {
         itemOffered: { "@type": "Service", name },
       })),
     },
-    sameAs: [BUSINESS.facebookHref],
+    sameAs: socials
+      .filter((social) => social.id === "facebook" || social.id === "tiktok")
+      .map((social) => social.href),
   };
 
   return (

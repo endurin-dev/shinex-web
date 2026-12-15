@@ -11,7 +11,7 @@ import "./about.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "About ShineX Property Services",
+  title: "About ShineX",
   description:
     "Meet ShineX Property Services, led by Ashen Perera. Learn about our professional home, commercial and specialist cleaning across Perth, WA.",
   path: "/about",

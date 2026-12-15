@@ -150,7 +150,12 @@ async function readGallery(): Promise<GalleryItem[]> {
 export async function getPublicGallery(): Promise<GalleryItem[]> {
   if (!isDatabaseConfigured()) return initialGallery;
   await seedInitialContent();
-  return readGallery();
+  const items = await readGallery();
+  return items.filter(
+    (item) =>
+      !item.before.startsWith("https://images.unsplash.com/") &&
+      !item.after.startsWith("https://images.unsplash.com/"),
+  );
 }
 
 export async function getAdminGallery(): Promise<GalleryItem[]> {

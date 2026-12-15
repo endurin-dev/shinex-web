@@ -5,6 +5,7 @@ import Link from "next/link";
 
 export default async function BeforeAfterSection() {
   const items = await getPublicGallery();
+  if (items.length === 0) return null;
 
   return (
     <section className="gallery-section section-wrap" data-scroll-reveal aria-label="Before and after gallery">

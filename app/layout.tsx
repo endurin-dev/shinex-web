@@ -24,11 +24,25 @@ export const metadata: Metadata = {
     title: "Cleaning Services Perth | ShineX Property Services",
     description:
       "Professional cleaning services for homes and businesses across Perth, Western Australia.",
+    images: [
+      {
+        url: "/images/hero-placeholder.webp",
+        alt: "ShineX cleaning professional at work in Perth",
+      },
+    ],
     siteName: "ShineX Property Services",
     locale: "en_AU",
     type: "website",
   },
-  twitter: { card: "summary" },
+  twitter: {
+    card: "summary_large_image",
+    images: [
+      {
+        url: "/images/hero-placeholder.webp",
+        alt: "ShineX cleaning professional at work in Perth",
+      },
+    ],
+  },
   robots: { index: true, follow: true },
 };
 

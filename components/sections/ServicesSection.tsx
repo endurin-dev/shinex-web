@@ -1,5 +1,6 @@
 import { services } from "@/data/services";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function ServicesSection() {
@@ -20,7 +21,7 @@ export default function ServicesSection() {
         {services.map((s) => (
           <li key={s.id}>
             <Link href="/services" className="service-card">
-              <div className="service-photo" style={{ backgroundImage: `url("${s.image}")` }} aria-hidden="true" />
+              <Image className="service-photo" src={s.image} alt={`${s.title} in Perth`} width={640} height={400} sizes="(max-width: 760px) 100vw, 16vw" />
               <div className="service-card-info">
                 <div className="service-card-copy">
                   <h3>{s.title}</h3>
