@@ -3,6 +3,7 @@ import { isSameOriginRequest } from "@/lib/admin-auth";
 import { query } from "@/lib/db";
 import { getClientAddress } from "@/lib/admin-api";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { sendQuoteEmails } from "@/lib/booking-email";
 
 export const runtime = "nodejs";
 
@@ -79,7 +80,25 @@ export async function POST(request: Request) {
        RETURNING id`,
       [name, email, phone, suburb, service, packageOption, details, preferredDate],
     );
-    return NextResponse.json({ ok: true, id: rows[0].id }, { status: 201 });
+    const id = rows[0].id;
+    let emailStatus: "sent" | "failed" = "sent";
+    try {
+      await sendQuoteEmails({
+        id,
+        name,
+        email,
+        phone,
+        suburb,
+        service,
+        packageOption,
+        details,
+        preferredDate,
+      });
+    } catch (error) {
+      emailStatus = "failed";
+      console.error(`Quote #${id} was saved, but notification emails were not sent:`, error);
+    }
+    return NextResponse.json({ ok: true, id, emailStatus }, { status: 201 });
   } catch (error) {
     console.error("Quote request could not be saved:", error);
     return NextResponse.json(
