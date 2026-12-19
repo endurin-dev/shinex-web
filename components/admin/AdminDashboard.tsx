@@ -33,7 +33,35 @@ const emptySummary: Summary = {
   bookings: 0,
   newBookings: 0,
 };
+
 const emptyGalleryDraft: GalleryDraft = { id: null, title: "", beforeFile: null, afterFile: null };
+
+async function prepareGalleryUpload(file: File) {
+  if (file.size <= 1.5 * 1024 * 1024) return file;
+
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) return file;
+
+  const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const context = canvas.getContext("2d");
+  if (!context) {
+    bitmap.close();
+    return file;
+  }
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/webp", 0.78),
+  );
+  if (!blob || blob.size >= file.size) return file;
+  return new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" });
+}
 const statusLabels: Record<QuoteRequest["status"], string> = {
   new: "New",
   in_progress: "In progress",
@@ -54,10 +82,21 @@ const emailStatusLabels: Record<BookingRequest["email_status"], string> = {
 };
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, init);
-  const result = await response.json().catch(() => ({})) as { error?: string } & T;
-  if (!response.ok) throw new Error(result.error || "The request could not be completed.");
-  return result;
+const response = await fetch(url, init);
+const text = await response.text();
+let result: ({ error?: string } & T) | Record<string, never> = {};
+try {
+  result = text ? JSON.parse(text) : {};
+} catch {
+  if (!response.ok) {
+    throw new Error(`Upload request failed (${response.status}${response.statusText ? ` ${response.statusText}` : ""}).${text ? ` ${text.slice(0, 160)}` : ""}`);
+  }
+}
+if (!response.ok) {
+  const apiError = "error" in result && typeof result.error === "string" ? result.error : "";
+  throw new Error(apiError || `The request could not be completed (${response.status}).`);
+}
+return result as T;
 }
 
 function newCategory(): Category {
@@ -331,9 +370,13 @@ export default function AdminDashboard() {
     setPageError("");
     const form = new FormData();
     form.set("title", galleryDraft.title);
-    if (galleryDraft.beforeFile) form.set("beforeFile", galleryDraft.beforeFile);
-    if (galleryDraft.afterFile) form.set("afterFile", galleryDraft.afterFile);
     try {
+      if (galleryDraft.beforeFile) {
+        form.set("beforeFile", await prepareGalleryUpload(galleryDraft.beforeFile));
+      }
+      if (galleryDraft.afterFile) {
+        form.set("afterFile", await prepareGalleryUpload(galleryDraft.afterFile));
+      }
       await requestJson(
         galleryDraft.id ? `/api/admin/gallery/${galleryDraft.id}` : "/api/admin/gallery",
         { method: galleryDraft.id ? "PATCH" : "POST", body: form },
