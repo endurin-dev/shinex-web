@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import { BUSINESS } from "@/data/faqs";
+import { CATEGORIES } from "@/data/pricing";
 
 const links = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
   { label: "Gallery", href: "/gallery" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQs", href: "/faq" },
@@ -19,6 +19,7 @@ const links = [
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
 
   return (
@@ -42,26 +43,70 @@ export default function SiteHeader() {
           id="primary-navigation"
           aria-label="Primary navigation"
         >
-          {links.map(({ label, href }) => {
-            const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
-            const className = [
-              "main-nav-link",
-              active ? "is-active" : "",
-              href === "/pricing" ? "nav-pricing" : "",
-            ].filter(Boolean).join(" ");
-
-            return (
-            <Link
+          {links.slice(0, 2).map(({ label, href }) => (
+            <NavLink
               key={label}
+              label={label}
               href={href}
-              className={className}
-              aria-current={active ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-            );
-          })}
+              pathname={pathname}
+              onNavigate={() => setOpen(false)}
+            />
+          ))}
+
+          <div
+            className={`nav-dropdown${servicesOpen ? " nav-dropdown--open" : ""}`}
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <div className="nav-dropdown-trigger">
+              <Link
+                href="/services"
+                className={`main-nav-link${pathname.startsWith("/services") ? " is-active" : ""}`}
+                aria-current={pathname.startsWith("/services") ? "page" : undefined}
+                onClick={() => {
+                  setOpen(false);
+                  setServicesOpen(false);
+                }}
+              >
+                Services
+              </Link>
+              <button
+                type="button"
+                aria-label={servicesOpen ? "Close services menu" : "Open services menu"}
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen((current) => !current)}
+              >
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="nav-dropdown-menu" aria-label="Cleaning services">
+              <Link className="nav-dropdown-all" href="/services" onClick={() => { setOpen(false); setServicesOpen(false); }}>
+                <span>Explore all services</span>
+                <b>→</b>
+              </Link>
+              <div className="nav-dropdown-grid">
+                {CATEGORIES.map((category) => (
+                  <Link
+                    key={category.slug}
+                    href={`/services/${category.slug}`}
+                    onClick={() => { setOpen(false); setServicesOpen(false); }}
+                  >
+                    {category.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {links.slice(2).map(({ label, href }) => (
+            <NavLink
+              key={label}
+              label={label}
+              href={href}
+              pathname={pathname}
+              onNavigate={() => setOpen(false)}
+            />
+          ))}
         </nav>
 
         <div className="header-actions">
@@ -86,5 +131,30 @@ export default function SiteHeader() {
         </div>
       </div>
     </header>
+  );
+}
+
+function NavLink({
+  label,
+  href,
+  pathname,
+  onNavigate,
+}: {
+  label: string;
+  href: string;
+  pathname: string;
+  onNavigate: () => void;
+}) {
+  const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  const className = [
+    "main-nav-link",
+    active ? "is-active" : "",
+    href === "/pricing" ? "nav-pricing" : "",
+  ].filter(Boolean).join(" ");
+
+  return (
+    <Link href={href} className={className} aria-current={active ? "page" : undefined} onClick={onNavigate}>
+      {label}
+    </Link>
   );
 }

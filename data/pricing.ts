@@ -125,9 +125,9 @@ export const PRICING_FAQS = [
   },
 ];
 
-/* ---------- the seven service categories ---------- */
+/* ---------- service categories ---------- */
 
-export const CATEGORIES: Category[] = [
+const PRICING_CATEGORIES: Category[] = [
   {
     slug: "end-of-lease-cleaning",
     icon: "🔑",
@@ -158,8 +158,8 @@ export const CATEGORIES: Category[] = [
   {
     slug: "commercial-office-cleaning",
     icon: "🏢",
-    title: "Commercial & Office Cleaning",
-    short: "Commercial & Office",
+    title: "Office Cleaning",
+    short: "Office",
     summary:
       "Reliable cleaning that keeps your workplace spotless and presentable, one-off or on an ongoing schedule.",
     type: "hourly",
@@ -178,7 +178,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "residential-house-cleaning",
     icon: "🏡",
-    title: "Residential House Cleaning",
+    title: "House Cleaning",
     short: "House Cleaning",
     summary:
       "Friendly, dependable home cleaning, from regular maintenance to a full deep clean or a one-off refresh.",
@@ -214,7 +214,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "professional-window-cleaning",
     icon: "🪟",
-    title: "Professional Window Cleaning",
+    title: "Window Cleaning",
     short: "Window Cleaning",
     summary:
       "Streak-free glass for homes, shopfronts and commercial frontages, priced by property type.",
@@ -252,8 +252,8 @@ export const CATEGORIES: Category[] = [
   {
     slug: "deep-specialised-cleaning",
     icon: "✨",
-    title: "Deep & Specialised Cleaning",
-    short: "Deep & Specialised",
+    title: "Spring / Deep Cleaning",
+    short: "Deep Cleaning",
     summary:
       "Targeted deep cleans for the jobs that need extra time, equipment and attention to detail.",
     type: "mixed",
@@ -268,4 +268,180 @@ export const CATEGORIES: Category[] = [
       { name: "Tile & Grout Cleaning", price: range(5, 10, "per m²") },
     ],
   },
+  {
+    slug: "carpet-cleaning",
+    icon: "🧶",
+    title: "Carpet Cleaning",
+    short: "Carpet",
+    summary:
+      "Steam and surface carpet cleaning to lift dirt, refresh fibres and improve the look and feel of your rooms.",
+    type: "fixed",
+    items: [
+      { name: "One Room", price: from(40, "per room") },
+      { name: "Multiple Rooms", price: quote },
+      { name: "Stain Treatment", price: quote },
+      { name: "End-of-lease Carpet Cleaning", price: quote },
+    ],
+  },
+  {
+    slug: "yard-maintenance",
+    icon: "🌿",
+    title: "Yard Maintenance",
+    short: "Yard",
+    summary:
+      "Practical lawn and garden care, including mowing, trimming, sweeping and outdoor tidy-ups.",
+    type: "mixed",
+    items: [
+      { name: "Lawn Mowing", price: quote },
+      { name: "Lawn and Edge Trimming", price: quote },
+      { name: "Garden and Outdoor Tidy-up", price: quote },
+      { name: "Green Waste Removal", price: quote },
+    ],
+  },
+  {
+    slug: "ndis-cleaning",
+    icon: "🤝",
+    title: "NDIS Cleaning",
+    short: "NDIS",
+    summary:
+      "Flexible, respectful home cleaning support with tailored plans for NDIS participants and their support arrangements.",
+    type: "hourly",
+    items: [
+      { name: "Participant Home Cleaning", price: quote },
+      { name: "Regular Home Support Cleaning", price: quote },
+      { name: "Yard Maintenance Support", price: quote },
+      { name: "Tailored Cleaning Plan", price: quote },
+    ],
+  },
+  {
+    slug: "real-estate-pre-sale-cleaning",
+    icon: "🏠",
+    title: "Real Estate / Pre-Sale Cleaning",
+    short: "Pre-Sale",
+    summary:
+      "Detailed property preparation for inspections and sale, presenting key areas cleanly and neatly for prospective buyers.",
+    type: "fixed",
+    items: [
+      { name: "Pre-sale Property Clean", price: quote },
+      { name: "Vacant Property Clean", price: quote },
+      { name: "Inspection Presentation Clean", price: quote },
+    ],
+  },
+  {
+    slug: "post-construction-cleaning",
+    icon: "🏗️",
+    title: "Post Construction / Builders Cleaning",
+    short: "Post Construction",
+    summary:
+      "Post-renovation and construction cleaning to remove dust and debris and prepare the space for handover or use.",
+    type: "hourly",
+    items: [
+      { name: "Post-construction Cleaning", price: hourly(50, 65) },
+      { name: "Renovation Dust and Debris Cleaning", price: quote },
+      { name: "Builders Handover Clean", price: quote },
+    ],
+  },
+  {
+    slug: "dva-cleaning",
+    icon: "🎖️",
+    title: "DVA Cleaning",
+    short: "DVA",
+    summary:
+      "Supportive, reliable home cleaning arranged around eligible veterans and their approved care requirements.",
+    type: "hourly",
+    items: [
+      { name: "DVA Home Cleaning", price: quote },
+      { name: "Regular Supported Cleaning", price: quote },
+      { name: "Tailored DVA Cleaning Plan", price: quote },
+    ],
+  },
+  {
+    slug: "apartment-cleaning",
+    icon: "🏢",
+    title: "Apartment Cleaning",
+    short: "Apartment",
+    summary:
+      "Room-by-room apartment cleaning for occupied homes, vacant rentals and one-off refreshes.",
+    type: "hourly",
+    items: [
+      { name: "Regular Apartment Cleaning", price: hourly(46) },
+      { name: "One-off Apartment Cleaning", price: hourly(44, 58) },
+      { name: "Apartment Deep Cleaning", price: hourly(52) },
+    ],
+  },
+  {
+    slug: "rehabilitation-cleaning",
+    icon: "🩺",
+    title: "Rehabilitation Cleaning",
+    short: "Rehabilitation",
+    summary:
+      "Assistance with home cleaning during recovery or periods when occupants cannot safely manage routine tasks.",
+    type: "hourly",
+    items: [
+      { name: "Recovery Home Cleaning", price: quote },
+      { name: "Regular Rehabilitation Support", price: quote },
+      { name: "Tailored Recovery Cleaning Plan", price: quote },
+    ],
+  },
+  {
+    slug: "deceased-estate-cleaning",
+    icon: "🕊️",
+    title: "Deceased Estate Cleaning",
+    short: "Estate",
+    summary:
+      "Respectful property clearing and cleaning support for families managing a deceased estate.",
+    type: "fixed",
+    items: [
+      { name: "Deceased Estate Clean", price: quote },
+      { name: "Property Clearing and Cleaning", price: quote },
+      { name: "Final Presentation Clean", price: quote },
+    ],
+  },
+  {
+    slug: "gutter-cleaning",
+    icon: "🏠",
+    title: "Gutter Cleaning",
+    short: "Gutters",
+    summary:
+      "Removal of leaves and debris from accessible gutters to help maintain water flow and reduce blockages.",
+    type: "fixed",
+    items: [
+      { name: "Residential Gutter Cleaning", price: quote },
+      { name: "Multi-storey Gutter Cleaning", price: quote },
+      { name: "Gutter and Downpipe Clearing", price: quote },
+    ],
+  },
+  {
+    slug: "rubbish-removal",
+    icon: "🗑️",
+    title: "Rubbish Removal",
+    short: "Rubbish",
+    summary:
+      "Removal of unwanted household and light property waste to leave indoor or outdoor areas clear and tidy.",
+    type: "fixed",
+    items: [
+      { name: "Household Rubbish Removal", price: quote },
+      { name: "Green Waste Removal", price: quote },
+      { name: "Property and Garage Clean-out", price: quote },
+    ],
+  },
+  {
+    slug: "biohazard-cleaning",
+    icon: "⚠️",
+    title: "Biohazard Cleaning",
+    short: "Biohazard",
+    summary:
+      "Assessment-led cleaning and sanitising for contaminated areas, subject to scope and required specialist requirements.",
+    type: "fixed",
+    items: [
+      { name: "Biohazard Site Assessment", price: quote },
+      { name: "Contaminated Area Cleaning", price: quote },
+      { name: "Sanitising and Restoration", price: quote },
+    ],
+  },
 ];
+
+export const CATEGORIES: Category[] = PRICING_CATEGORIES.map((category) => ({
+  ...category,
+  image: category.image ?? "/images/services.webp",
+}));

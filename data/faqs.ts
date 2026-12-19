@@ -8,11 +8,11 @@ export type Faq = {
 export const BUSINESS = {
   contactName: "Ashen Perera",
   contactRole: "Owner & Operator",
-  phone: "0405 101 516",
-  phoneHref: "tel:0405101516",
+  phone: "+61 405 101 516",
+  phoneHref: "tel:+61405101516",
   whatsappHref: "https://wa.me/61405101516?text=Hi%20ShineX%2C%20I%27d%20like%20a%20free%20cleaning%20quote.",
   facebookHref: "https://web.facebook.com/people/Shine-X-Cleaners/61594381827907/",
-  email: "info.shinexcleaning@gmail.com",
+  email: "info@shinexproperty.com.au",
   hours: "Mon – Sat: 7:00 AM – 7:00 PM. Sun: By appointment.",
 };
 

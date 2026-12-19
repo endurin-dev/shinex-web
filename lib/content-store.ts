@@ -61,15 +61,6 @@ async function seedInitialContent() {
       );
 
       if (rows.length === 0) {
-        for (const [index, category] of CATEGORIES.entries()) {
-          await client.query(
-            `INSERT INTO pricing_packages (slug, data, sort_order)
-             VALUES ($1, $2::jsonb, $3)
-             ON CONFLICT (slug) DO NOTHING`,
-            [category.slug, JSON.stringify(category), index],
-          );
-        }
-
         for (const [index, item] of initialGallery.entries()) {
           await client.query(
             `INSERT INTO gallery_items (title, before_image, after_image, sort_order)
@@ -81,6 +72,43 @@ async function seedInitialContent() {
         await client.query(
           `INSERT INTO site_settings (key, value)
            VALUES ('initial_content_seeded', 'true'::jsonb)`,
+        );
+      }
+
+      // Seed newly added categories even when initial content was seeded previously.
+      for (const [index, category] of CATEGORIES.entries()) {
+        await client.query(
+          `INSERT INTO pricing_packages (slug, data, sort_order)
+           VALUES ($1, $2::jsonb, $3)
+           ON CONFLICT (slug) DO NOTHING`,
+          [category.slug, JSON.stringify(category), index],
+        );
+
+        const legacyTitles: Record<string, string[]> = {
+          "commercial-office-cleaning": ["Commercial & Office Cleaning"],
+          "residential-house-cleaning": ["Residential House Cleaning"],
+          "professional-window-cleaning": ["Professional Window Cleaning"],
+          "deep-specialised-cleaning": ["Deep & Specialised Cleaning"],
+        };
+        if (legacyTitles[category.slug]) {
+          await client.query(
+            `UPDATE pricing_packages
+             SET data = jsonb_set(
+               jsonb_set(data, '{title}', ($2::jsonb -> 'title')),
+               '{short}',
+               ($2::jsonb -> 'short')
+             )
+             WHERE slug = $1
+               AND data->>'title' = ANY($3::text[])`,
+            [category.slug, JSON.stringify(category), legacyTitles[category.slug]],
+          );
+        }
+        await client.query(
+          `UPDATE pricing_packages
+           SET data = data || jsonb_build_object('image', to_jsonb($2::text))
+           WHERE slug = $1
+             AND (data->>'image' IS NULL OR data->>'image' = '')`,
+          [category.slug, category.image ?? "/images/services.webp"],
         );
       }
 

@@ -458,9 +458,9 @@ export default function AdminDashboard() {
                 <label className="admin-wide-field">Customer-facing description<textarea rows={3} maxLength={1000} value={editing.category.summary} onChange={(event) => updateDraft((c) => ({ ...c, summary: event.target.value }))} required /></label>
                 <div className="admin-package-image-field admin-wide-field">
                   <label>
-                    Package image (optional)
+                    Service image (optional)
                     <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setPackageImageFile(event.target.files?.[0] ?? null)} />
-                    <small>JPEG, PNG or WebP, up to 8 MB. This image appears on the public pricing card.</small>
+                    <small>JPEG, PNG or WebP, up to 8 MB. This image appears on the pricing card and the right side of the detailed service hero.</small>
                   </label>
                   {(packageImagePreview || editing.category.image) && (
                     <div className="admin-package-image-preview">

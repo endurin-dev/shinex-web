@@ -148,7 +148,7 @@ export default function BookingForm({ services, initialService = "" }: Props) {
         ) : (
           <p className="booking-email-warning" role="alert">
             Your request is saved, but we couldn’t send the email notifications.
-            Please call ShineX on <a href="tel:0405101516">0405 101 516</a> if you
+            Please call ShineX on <a href="tel:+61405101516">+61 405 101 516</a> if you
             need a prompt confirmation.
           </p>
         )}

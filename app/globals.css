@@ -3071,6 +3071,100 @@ body:has(.admin-root) .whatsapp-float { display: none; }
   cursor: pointer;
 }
 
+.site-header.site-header--redesigned .nav-dropdown {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: center;
+}
+
+.site-header.site-header--redesigned .nav-dropdown-trigger {
+  display: flex;
+  align-items: center;
+}
+
+.site-header.site-header--redesigned .nav-dropdown-trigger > button {
+  display: grid;
+  width: 24px;
+  height: 32px;
+  place-items: center;
+  margin-left: -8px;
+  border: 0;
+  background: transparent;
+  color: #71c9e8;
+  cursor: pointer;
+}
+
+.site-header.site-header--redesigned .nav-dropdown-trigger > button svg {
+  transition: transform 160ms ease;
+}
+
+.site-header.site-header--redesigned .nav-dropdown--open .nav-dropdown-trigger > button svg,
+.site-header.site-header--redesigned .nav-dropdown:hover .nav-dropdown-trigger > button svg {
+  transform: rotate(180deg);
+}
+
+.site-header.site-header--redesigned .nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: 620px;
+  padding: 14px;
+  border: 1px solid #27465a;
+  border-radius: 8px;
+  background: #061421;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+.site-header.site-header--redesigned .nav-dropdown--open .nav-dropdown-menu,
+.site-header.site-header--redesigned .nav-dropdown:hover .nav-dropdown-menu,
+.site-header.site-header--redesigned .nav-dropdown:focus-within .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.site-header.site-header--redesigned .main-nav .nav-dropdown-menu a {
+  height: auto;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 4px;
+  color: #bdcad3;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.site-header.site-header--redesigned .main-nav .nav-dropdown-menu a:hover {
+  background: #102c40;
+  color: #fff;
+}
+
+.site-header.site-header--redesigned .main-nav .nav-dropdown-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #294455 !important;
+  border-radius: 0 !important;
+  color: #71c9e8 !important;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nav-dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 8px;
+  max-height: 390px;
+  overflow-y: auto;
+}
+
 @media (min-width: 861px) and (max-width: 1020px) {
   .site-header.site-header--redesigned .header-inner {
     gap: 12px;
@@ -3141,6 +3235,48 @@ body:has(.admin-root) .whatsapp-float { display: none; }
   .site-header.site-header--redesigned .main-nav a {
     width: 100%;
     padding: 12px;
+  }
+
+  .site-header.site-header--redesigned .nav-dropdown {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-header.site-header--redesigned .nav-dropdown-trigger {
+    justify-content: space-between;
+  }
+
+  .site-header.site-header--redesigned .nav-dropdown-trigger > button {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+
+  .site-header.site-header--redesigned .nav-dropdown-menu {
+    position: static;
+    width: 100%;
+    max-height: 0;
+    padding: 0 8px;
+    border: 0;
+    opacity: 1;
+    visibility: visible;
+    overflow: hidden;
+    transform: none;
+    box-shadow: none;
+    transition: max-height 180ms ease, padding 180ms ease;
+  }
+
+  .site-header.site-header--redesigned .nav-dropdown--open .nav-dropdown-menu,
+  .site-header.site-header--redesigned .nav-dropdown:focus-within .nav-dropdown-menu {
+    max-height: 520px;
+    padding: 8px;
+    transform: none;
+  }
+
+  .nav-dropdown-grid {
+    grid-template-columns: 1fr;
+    max-height: 410px;
   }
 
   .site-header.site-header--redesigned .main-nav a.nav-pricing {

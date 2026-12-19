@@ -3,7 +3,7 @@ import { BUSINESS } from "@/data/faqs";
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${BUSINESS.phone.replace(/\D/g, "")}`}
+      href={BUSINESS.whatsappHref}
       className="whatsapp-float"
       target="_blank"
       rel="noopener noreferrer"

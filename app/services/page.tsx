@@ -123,8 +123,8 @@ export default async function ServicesPage() {
                     <h3>{service.title}</h3>
                     <p className="svc-card-summary">{service.summary}</p>
                     <div className="svc-card-actions">
-                      <Link className="svc-card-link" href={`/pricing#${service.slug}`}>
-                        View pricing <ArrowRight size={16} aria-hidden="true" />
+                      <Link className="svc-card-link" href={`/services/${service.slug}`}>
+                        View service <ArrowRight size={16} aria-hidden="true" />
                       </Link>
                       <Link className="svc-card-quote" href={`/contact?service=${encodeURIComponent(service.slug)}`}>
                         Get a quote
