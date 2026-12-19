@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS gallery_items (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS uploaded_images (
+  file_name TEXT PRIMARY KEY,
+  content_type TEXT NOT NULL,
+  data BYTEA NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS quote_requests (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
