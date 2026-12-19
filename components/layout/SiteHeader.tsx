@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BrandLogo from "@/components/layout/BrandLogo";
 import { BUSINESS } from "@/data/faqs";
-import { CATEGORIES } from "@/data/pricing";
+import { CATEGORIES, type Category } from "@/data/pricing";
 
 const links = [
   { label: "Home", href: "/" },
@@ -20,7 +20,19 @@ const links = [
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [navServices, setNavServices] = useState<Category[]>(CATEGORIES);
   const pathname = usePathname();
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/services", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((result: { services?: Category[] }) => {
+        if (active && Array.isArray(result.services)) setNavServices(result.services);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   return (
     <header className="site-header site-header--redesigned">
@@ -81,17 +93,25 @@ export default function SiteHeader() {
             </div>
             <div className="nav-dropdown-menu" aria-label="Cleaning services">
               <Link className="nav-dropdown-all" href="/services" onClick={() => { setOpen(false); setServicesOpen(false); }}>
-                <span>Explore all services</span>
+                <span>
+                  <small>ShineX service directory</small>
+                  Explore all services
+                </span>
                 <b>→</b>
               </Link>
               <div className="nav-dropdown-grid">
-                {CATEGORIES.map((category) => (
+                {navServices.map((category) => (
                   <Link
                     key={category.slug}
                     href={`/services/${category.slug}`}
                     onClick={() => { setOpen(false); setServicesOpen(false); }}
+                    className="nav-dropdown-service"
                   >
-                    {category.title}
+                    <img src={category.image || "/images/services.webp"} alt="" />
+                    <span>
+                      <strong>{category.title}</strong>
+                      <small>View service →</small>
+                    </span>
                   </Link>
                 ))}
               </div>

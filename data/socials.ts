@@ -15,8 +15,8 @@ export const socials: Social[] = [
   {
     id: "instagram",
     label: "Instagram",
-    handle: "@shinexpropertyservices", // TODO: replace with your real handle
-    href: "https://www.instagram.com/", // TODO: replace with your Instagram profile link
+    handle: "@shinex_property_services_",
+    href: "https://www.instagram.com/shinex_property_services_?fqnt=MTFtYzRhOXI0NzM0NQ%3D%3D&utm_source=qr",
   },
   {
     id: "tiktok",

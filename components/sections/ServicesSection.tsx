@@ -1,9 +1,10 @@
-import { services } from "@/data/services";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Image from "next/image";
 import Link from "next/link";
+import { getPublicPackages } from "@/lib/content-store";
 
-export default function ServicesSection() {
+export default async function ServicesSection() {
+  const services = await getPublicPackages();
+
   return (
     <section className="services-section section-wrap" data-scroll-reveal aria-label="Our services">
       <div className="services-heading">
@@ -18,18 +19,26 @@ export default function ServicesSection() {
       </div>
 
       <ul className="service-grid">
-        {services.map((s) => (
-          <li key={s.id}>
-            <Link href="/services" className="service-card">
-              <Image className="service-photo" src={s.image} alt={`${s.title} in Perth`} width={640} height={400} sizes="(max-width: 760px) 100vw, 16vw" />
+        {services.map((service) => (
+          <li key={service.slug}>
+            <article className="service-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="service-photo"
+                src={service.image || "/images/services.webp"}
+                alt={`${service.title} in Perth`}
+                loading="lazy"
+              />
               <div className="service-card-info">
                 <div className="service-card-copy">
-                  <h3>{s.title}</h3>
-                  <p>{s.description}</p>
+                  <h3>{service.title}</h3>
+                  <p>{service.summary}</p>
                 </div>
-                <span className="service-arrow" aria-hidden="true">→</span>
               </div>
-            </Link>
+              <Link className="service-details-link" href={`/services/${service.slug}`}>
+                View details →
+              </Link>
+            </article>
           </li>
         ))}
       </ul>
